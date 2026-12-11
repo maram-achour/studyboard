@@ -1,0 +1,7 @@
+target/
+out/
+.idea/
+*.db
+*.class
+sources.txt
+lib/*.jar

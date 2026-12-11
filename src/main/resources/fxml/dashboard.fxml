@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.LineChart?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="12.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.studyboard.controller.DashboardController">
+    <padding>
+        <Insets bottom="14.0" left="14.0" right="14.0" top="14.0"/>
+    </padding>
+    <Label styleClass="page-title" text="Tableau de bord"/>
+
+    <!-- Indicateurs cles -->
+    <HBox spacing="12.0">
+        <HBox styleClass="kpi-card" alignment="CENTER_LEFT" spacing="12.0" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+            <StackPane styleClass="kpi-icon, kpi-a"><Region styleClass="icon, icon-white, icon-course"/></StackPane>
+            <VBox>
+                <Label fx:id="kpiCourses" styleClass="kpi-value"/>
+                <Label styleClass="kpi-label" text="cours enregistrés"/>
+            </VBox>
+        </HBox>
+        <HBox styleClass="kpi-card" alignment="CENTER_LEFT" spacing="12.0" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+            <StackPane styleClass="kpi-icon, kpi-b"><Region styleClass="icon, icon-white, icon-quiz"/></StackPane>
+            <VBox>
+                <Label fx:id="kpiQuizzes" styleClass="kpi-value"/>
+                <Label styleClass="kpi-label" text="quiz joués"/>
+            </VBox>
+        </HBox>
+        <HBox styleClass="kpi-card" alignment="CENTER_LEFT" spacing="12.0" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+            <StackPane styleClass="kpi-icon, kpi-c"><Region styleClass="icon, icon-white, icon-star"/></StackPane>
+            <VBox>
+                <Label fx:id="kpiBest" styleClass="kpi-value"/>
+                <Label styleClass="kpi-label" text="meilleur score"/>
+            </VBox>
+        </HBox>
+        <HBox styleClass="kpi-card" alignment="CENTER_LEFT" spacing="12.0" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+            <StackPane styleClass="kpi-icon, kpi-d"><Region styleClass="icon, icon-white, icon-flame"/></StackPane>
+            <VBox>
+                <Label fx:id="kpiStreak" styleClass="kpi-value"/>
+                <Label styleClass="kpi-label" text="jours d'affilée"/>
+            </VBox>
+        </HBox>
+    </HBox>
+
+    <HBox alignment="CENTER_LEFT" spacing="12.0">
+        <ProgressBar fx:id="progressBar" prefWidth="320.0"/>
+        <Label fx:id="progressLabel"/>
+    </HBox>
+
+    <GridPane hgap="12.0" vgap="12.0" VBox.vgrow="ALWAYS">
+        <columnConstraints>
+            <ColumnConstraints hgrow="ALWAYS" percentWidth="36.0"/>
+            <ColumnConstraints hgrow="ALWAYS" percentWidth="64.0"/>
+        </columnConstraints>
+        <rowConstraints>
+            <RowConstraints vgrow="ALWAYS" percentHeight="52.0"/>
+            <RowConstraints vgrow="ALWAYS" percentHeight="48.0"/>
+        </rowConstraints>
+        <PieChart fx:id="pieChart" styleClass="card" title="Avancement des tâches" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <LineChart fx:id="lineChart" styleClass="card" title="Évolution des scores de quiz" GridPane.columnIndex="1"
+                   GridPane.rowIndex="0">
+            <xAxis>
+                <CategoryAxis label="Partie"/>
+            </xAxis>
+            <yAxis>
+                <NumberAxis label="Score (%)" lowerBound="0" upperBound="100" autoRanging="false" tickUnit="20"/>
+            </yAxis>
+        </LineChart>
+        <VBox spacing="6.0" styleClass="card" GridPane.columnIndex="0" GridPane.rowIndex="1">
+            <Label styleClass="section-title" text="Mes tâches à faire"/>
+            <ListView fx:id="upcoming" VBox.vgrow="ALWAYS"/>
+        </VBox>
+        <BarChart fx:id="subjectChart" styleClass="card" title="Score moyen par matière" legendVisible="false"
+                  GridPane.columnIndex="1" GridPane.rowIndex="1">
+            <xAxis>
+                <CategoryAxis/>
+            </xAxis>
+            <yAxis>
+                <NumberAxis lowerBound="0" upperBound="100" autoRanging="false" tickUnit="25"/>
+            </yAxis>
+        </BarChart>
+    </GridPane>
+</VBox>

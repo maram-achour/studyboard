@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="12.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.studyboard.controller.HistoryController">
+    <padding>
+        <Insets bottom="14.0" left="14.0" right="14.0" top="14.0"/>
+    </padding>
+    <HBox alignment="CENTER_LEFT" spacing="10.0">
+        <VBox spacing="2.0">
+            <Label styleClass="page-title" text="Historique des cours"/>
+            <Label styleClass="muted" text="Retrouve tes cours, leurs resumes, leurs QCM et tes scores."/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="countLabel" styleClass="badge"/>
+    </HBox>
+    <GridPane hgap="16.0" VBox.vgrow="ALWAYS">
+        <columnConstraints>
+            <ColumnConstraints hgrow="ALWAYS" percentWidth="50.0"/>
+            <ColumnConstraints hgrow="ALWAYS" percentWidth="50.0"/>
+        </columnConstraints>
+        <rowConstraints>
+            <RowConstraints vgrow="ALWAYS"/>
+        </rowConstraints>
+
+        <!-- Colonne gauche : recherche + liste des cours -->
+        <VBox spacing="10.0" styleClass="card" GridPane.columnIndex="0">
+            <TextField fx:id="searchField" promptText="Rechercher un cours, une matiere, un mot du cours..."/>
+            <ComboBox fx:id="subjectFilter" maxWidth="Infinity"/>
+            <TableView fx:id="table" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="dateCol" prefWidth="78.0" text="Date"/>
+                    <TableColumn fx:id="titleCol" prefWidth="170.0" text="Titre"/>
+                    <TableColumn fx:id="subjectCol" prefWidth="125.0" text="Matiere"/>
+                    <TableColumn fx:id="questionsCol" prefWidth="48.0" text="QCM"/>
+                    <TableColumn fx:id="bestCol" prefWidth="80.0" text="Meilleur"/>
+                </columns>
+            </TableView>
+        </VBox>
+
+        <!-- Colonne droite : detail du cours selectionne -->
+        <StackPane styleClass="card" GridPane.columnIndex="1">
+            <VBox fx:id="emptyBox" alignment="CENTER" spacing="8.0">
+                <Region styleClass="icon, icon-history, icon-big"/>
+                <Label styleClass="section-title" text="Aucun cours selectionne"/>
+                <Label styleClass="muted" text="Genere un cours dans l'assistant IA puis enregistre-le : il apparaitra ici."/>
+            </VBox>
+            <VBox fx:id="detailBox" spacing="10.0">
+                <Label fx:id="detailTitle" styleClass="detail-title" wrapText="true"/>
+                <FlowPane fx:id="metaBox" hgap="10.0" vgap="4.0" alignment="CENTER_LEFT"/>
+                <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+                    <Tab text="Resume">
+                        <ScrollPane fitToWidth="true" hbarPolicy="NEVER">
+                            <VBox fx:id="summaryBox" spacing="10.0">
+                                <padding>
+                                    <Insets bottom="8.0" top="10.0" right="4.0"/>
+                                </padding>
+                            </VBox>
+                        </ScrollPane>
+                    </Tab>
+                    <Tab text="QCM">
+                        <ScrollPane fitToWidth="true" hbarPolicy="NEVER">
+                            <VBox fx:id="qcmBox" spacing="10.0">
+                                <padding>
+                                    <Insets bottom="8.0" top="10.0" right="4.0"/>
+                                </padding>
+                            </VBox>
+                        </ScrollPane>
+                    </Tab>
+                    <Tab text="Cours">
+                        <TextArea fx:id="contentArea" editable="false" wrapText="true"/>
+                    </Tab>
+                    <Tab text="Scores">
+                        <ListView fx:id="scoresList"/>
+                    </Tab>
+                </TabPane>
+                <FlowPane hgap="8.0" vgap="8.0">
+                    <Button fx:id="quizButton" onAction="#onQuiz" text="Lancer le quiz"/>
+                    <Button fx:id="cardsButton" onAction="#onCards" styleClass="secondary" text="Cartes de revision"/>
+                    <Button fx:id="pdfButton" onAction="#onExportPdf" styleClass="secondary" text="PDF"/>
+                    <Button fx:id="wordButton" onAction="#onExportWord" styleClass="secondary" text="Word"/>
+                    <Button fx:id="renameButton" onAction="#onRename" styleClass="secondary" text="Renommer"/>
+                    <Button fx:id="deleteButton" onAction="#onDelete" styleClass="danger" text="Supprimer"/>
+                </FlowPane>
+            </VBox>
+        </StackPane>
+    </GridPane>
+</VBox>

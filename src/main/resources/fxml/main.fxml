@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane styleClass="root-pane" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.studyboard.controller.MainController">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="top-bar">
+            <padding>
+                <Insets bottom="12.0" left="22.0" right="20.0" top="12.0"/>
+            </padding>
+            <Label fx:id="pageTitle" styleClass="top-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="greeting" styleClass="muted"/>
+            <Label fx:id="avatar" styleClass="avatar"/>
+        </HBox>
+    </top>
+    <left>
+        <VBox spacing="6.0" styleClass="side-bar" prefWidth="215.0">
+            <padding>
+                <Insets bottom="16.0" left="14.0" right="14.0" top="18.0"/>
+            </padding>
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                <Label styleClass="logo" text="S"/>
+                <VBox>
+                    <Label styleClass="brand-title" text="StudyBoard"/>
+                    <Label styleClass="brand-sub" text="Étudier malin"/>
+                </VBox>
+                <padding>
+                    <Insets bottom="14.0" left="2.0"/>
+                </padding>
+            </HBox>
+            <Label styleClass="nav-section" text="MENU"/>
+            <ToggleButton fx:id="navTasks" maxWidth="Infinity" onAction="#showTasks" selected="true"
+                          styleClass="nav-button" text="Tâches" graphicTextGap="12.0">
+                <graphic>
+                    <Region styleClass="icon, icon-tasks"/>
+                </graphic>
+            </ToggleButton>
+            <ToggleButton fx:id="navDashboard" maxWidth="Infinity" onAction="#showDashboard"
+                          styleClass="nav-button" text="Tableau de bord" graphicTextGap="12.0">
+                <graphic>
+                    <Region styleClass="icon, icon-dashboard"/>
+                </graphic>
+            </ToggleButton>
+            <Label styleClass="nav-section" text="ÉTUDIER">
+                <padding>
+                    <Insets top="10.0"/>
+                </padding>
+            </Label>
+            <ToggleButton fx:id="navAi" maxWidth="Infinity" onAction="#showAi"
+                          styleClass="nav-button" text="Assistant IA" graphicTextGap="12.0">
+                <graphic>
+                    <Region styleClass="icon, icon-ai"/>
+                </graphic>
+            </ToggleButton>
+            <ToggleButton fx:id="navHistory" maxWidth="Infinity" onAction="#showHistory"
+                          styleClass="nav-button" text="Historique" graphicTextGap="12.0">
+                <graphic>
+                    <Region styleClass="icon, icon-history"/>
+                </graphic>
+            </ToggleButton>
+            <ToggleButton fx:id="navQuiz" maxWidth="Infinity" onAction="#showQuiz"
+                          styleClass="nav-button" text="Mode quiz" graphicTextGap="12.0">
+                <graphic>
+                    <Region styleClass="icon, icon-quiz"/>
+                </graphic>
+            </ToggleButton>
+            <Region VBox.vgrow="ALWAYS"/>
+            <ToggleButton fx:id="themeToggle" maxWidth="Infinity" styleClass="theme-toggle" text="Thème sombre"/>
+        </VBox>
+    </left>
+    <center>
+        <StackPane fx:id="contentHost">
+            <padding>
+                <Insets bottom="8.0" left="8.0" right="8.0" top="8.0"/>
+            </padding>
+        </StackPane>
+    </center>
+</BorderPane>

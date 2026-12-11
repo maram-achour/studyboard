@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.studyboard.controller.QuizController">
+    <padding>
+        <Insets bottom="14.0" left="14.0" right="14.0" top="14.0"/>
+    </padding>
+    <VBox maxWidth="780.0" spacing="16.0" styleClass="quiz-card" StackPane.alignment="CENTER">
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <Label fx:id="titleLabel" styleClass="section-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="scoreLabel" styleClass="badge"/>
+            <Label fx:id="timerLabel" styleClass="badge"/>
+        </HBox>
+        <ProgressBar fx:id="progressBar" maxWidth="Infinity" prefHeight="10.0"/>
+        <Label fx:id="stepLabel" styleClass="muted"/>
+        <Label fx:id="questionLabel" styleClass="question" wrapText="true"/>
+        <Label fx:id="bigScore" styleClass="result-score" visible="false" managed="false"/>
+        <VBox fx:id="optionsBox" spacing="10.0"/>
+        <Label fx:id="feedbackLabel" wrapText="true"/>
+        <HBox alignment="CENTER_RIGHT">
+            <Button fx:id="actionButton" onAction="#onAction" text="Valider"/>
+        </HBox>
+    </VBox>
+</StackPane>

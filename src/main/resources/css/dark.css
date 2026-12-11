@@ -1,0 +1,13 @@
+.root, .root-pane {
+    -sb-bg: #0b1120;
+    -sb-card: #162033;
+    -sb-text: #e2e8f0;
+    -sb-muted: #94a3b8;
+    -sb-border: #26334b;
+    -sb-accent: #818cf8;
+    -sb-accent-soft: #28315a;
+    -sb-good: #4ade80;
+    -sb-good-soft: #14352a;
+    -sb-bad: #f87171;
+    -sb-bad-soft: #43202a;
+}
